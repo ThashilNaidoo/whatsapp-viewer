@@ -23,9 +23,12 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - Messages store who sent them (`a` or `b`), never "me" or "them". The perspective is a view setting.
 - `sentAt` is wall-clock time with no time zone, as exported. Read the time from the string; never convert it to the browser's time zone.
 - Styling: CSS custom properties in `src/index.css`. Both skins share one markup; `data-skin="ios|android"` on `.phone` sets the tokens and the few structural differences. Light mode only.
-- Design: WhatsApp's 2026 look: round bubbles with no tails, photos and videos without a frame unless captioned. iPhone: floating glass header and message box. Android: solid white header, green mic button. The wallpaper is my own drawing, not WhatsApp's file. Fonts: the system font on Apple devices, else Inter (iPhone skin); Roboto (Android skin).
+- Design: WhatsApp's 2026 look; photos and videos have no frame unless captioned. The wallpaper is my own drawing, not WhatsApp's file. Fonts: the system font on Apple devices, else Inter (iPhone skin); Roboto (Android skin).
+  - iPhone: measured from a real screenshot of my phone (2026-12-20), at 402pt wide. Tail on the last bubble of a run, floating glass header (back, name, call buttons), one glass message bar with the green mic inside, "Fri, 04 Sep" dates.
+  - Android: solid white header, no bubble tails. Based on articles, not yet checked against a real phone.
 - On wide screens the chat sits in a phone frame; on phones it fills the screen.
-- The back arrow and message box are there for looks only. Call buttons are replaced by search and the view menu (perspective and phone style, both remembered in `localStorage`).
+- The back arrow, iPhone call buttons and message box are there for looks only.
+- The view menu holds perspective and phone style, both remembered in `localStorage`. iPhone: tap the name to open it; search is inside. Android: the three dots; search has its own button.
 - Motion: restrained; all motion respects `prefers-reduced-motion`.
 
 ## Commands
@@ -50,7 +53,7 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 
 ## Decisions log
 - 2026-12-20: Vite + React + TS with plain CSS and oxlint, the same setup as my portfolio.
-- 2026-12-20: Match WhatsApp's current (2026) design rather than the older bubbles with tails.
+- 2026-12-20: Match WhatsApp's current (2026) design. The iPhone skin has tails after all: a real screenshot showed them.
 - 2026-12-20: One markup with two CSS skins rather than two sets of components, so features only get built once.
 - 2026-12-20: The chat was exported from an iPhone, so the importer only handles the iPhone text format.
 - 2026-12-20: Host on Vercel rather than Cloudflare, to keep all my apps in one place.

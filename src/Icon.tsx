@@ -20,6 +20,7 @@ const paths = {
   phone: <path d="M6.5 3.5h2.8l1.6 4.3-2.1 1.7a12 12 0 0 0 5.7 5.7l1.7-2.1 4.3 1.6v2.8a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 4 6.200a2.5 2.5 0 0 1 2.5-2.700z" />,
   video: <><rect x="2.5" y="6" width="13" height="12" rx="3" /><path d="m15.5 11 6-3.500v9l-6-3.5" /></>,
   file: <><path d="M6 3h8l5 5v13H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></>,
+  person: <g fill="currentColor" stroke="none"><circle cx="12" cy="7.8" r="4" /><path d="M4.5 17.8c0-3 3.4-4.8 7.5-4.8s7.5 1.8 7.5 4.8v.7a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3z" /></g>,
   blocked: <><circle cx="12" cy="12" r="8.5" /><path d="m6 6 12 12" /></>,
   lock: <><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
 }

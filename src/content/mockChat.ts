@@ -47,8 +47,8 @@ const drafts: Draft[] = [
 
 export const mockChat: Chat = {
   people: {
-    a: { id: 'a', name: 'Alex', avatarColor: '#5b7fd1' },
-    b: { id: 'b', name: 'Sam', avatarColor: '#c4694f' },
+    a: { id: 'a', name: 'Alex', avatarColor: '#0b7d6c' },
+    b: { id: 'b', name: 'Sam', avatarColor: '#6047de' },
   },
   messages: drafts.map((draft, id) => ({ ...draft, id })),
 }

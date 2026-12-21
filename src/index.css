@@ -1,5 +1,5 @@
 /* Two skins share one markup: [data-skin] on .phone sets the tokens and the few
-   structural differences. Bubbles follow WhatsApp's 2026 look: round, no tails. */
+   structural differences. iPhone sizes are measured from a real screenshot. */
 [data-skin='ios'] {
   --font: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
   --text: #0a0a0a;
@@ -8,18 +8,19 @@
   --tick: #1f8ff0;
   --link: #0a66c9;
   --radius: 18px;
-  --text-size: 16.5px;
+  --text-size: 17px;
   --leading: 21px;
   --tracking: -0.012em;
-  --meta-size: 11.5px;
+  --meta-size: 12px;
   --pad-x: 12px;
-  --pad-y: 7px;
-  --gutter: 14px;
-  --glass: rgb(255 255 255 / 0.8);
+  --pad-y: 9px;
+  --gutter: 16px;
+  --glass: rgb(255 255 255 / 0.62);
   /* The header and message box float over the chat. */
   --chat-top: calc(64px + env(safe-area-inset-top));
-  --chat-bottom: calc(66px + env(safe-area-inset-bottom));
-  --day-bg: rgb(255 255 255 / 0.97);
+  --bottom-gap: max(14px, env(safe-area-inset-bottom) + 5px);
+  --chat-bottom: calc(63px + var(--bottom-gap));
+  --day-bg: rgb(232 232 232 / 0.95);
 }
 
 [data-skin='android'] {
@@ -192,8 +193,8 @@ button:disabled {
 }
 
 [data-skin='ios'] .glass {
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
   box-shadow:
     0 2px 14px rgb(0 0 0 / 0.1),
     inset 0 0 0 0.5px rgb(255 255 255 / 0.9);
@@ -208,7 +209,6 @@ button:disabled {
 .header .avatar {
   width: 36px;
   height: 36px;
-  font-size: 16px;
 }
 
 .header-person {
@@ -277,7 +277,7 @@ button:disabled {
   position: absolute;
   inset: 0 0 auto;
   gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
 }
 
 /* Messages fade out as they pass under the floating header. */
@@ -302,8 +302,36 @@ button:disabled {
 [data-skin='ios'] .header-person {
   gap: 9px;
   height: 44px;
-  padding: 0 18px 0 4px;
+  padding: 0 16px 0 4px;
   border-radius: 99px;
+  text-align: left;
+}
+
+[data-skin='ios'] .header-person > span:last-child {
+  min-width: 0;
+}
+
+[data-skin='ios'] .header h1 {
+  line-height: 20px;
+}
+
+.header-hint {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-calls {
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 102px;
+  height: 44px;
+  padding: 0 13px;
 }
 
 [data-skin='ios'] .header-actions {
@@ -341,8 +369,12 @@ button:disabled {
   place-items: center;
   flex: none;
   border-radius: 99px;
-  color: #fff;
-  font-weight: 500;
+  background: color-mix(in srgb, currentColor 16%, #fff);
+}
+
+.avatar .icon {
+  width: 62%;
+  height: 62%;
 }
 
 /* Chat */
@@ -383,6 +415,20 @@ button:disabled {
   line-height: 19px;
 }
 
+/* On iPhone the first date sits well clear of the header. */
+[data-skin='ios'] .chat section:first-child {
+  padding-top: 24px;
+}
+
+[data-skin='ios'] .day span {
+  padding: 0 13px;
+  border-radius: 8px;
+  box-shadow: none;
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .system {
   width: fit-content;
   max-width: 88%;
@@ -401,6 +447,16 @@ button:disabled {
   vertical-align: -1px;
 }
 
+[data-skin='ios'] .system {
+  max-width: 280px;
+  margin-bottom: 0;
+  border-radius: 7px;
+  background: #ffefd5;
+  color: #111;
+  font-size: 13px;
+  line-height: 18px;
+}
+
 .row {
   display: flex;
   margin-top: 2px;
@@ -408,6 +464,10 @@ button:disabled {
 
 .row.first {
   margin-top: 9px;
+}
+
+[data-skin='ios'] .row.first {
+  margin-top: 13px;
 }
 
 .row.mine {
@@ -429,6 +489,24 @@ button:disabled {
 .bubble.frameless {
   background: none;
   box-shadow: none;
+}
+
+/* iPhone tail, traced from the screenshot. It overlaps the bubble's round corner. */
+[data-skin='ios'] .last .bubble:not(.frameless)::after {
+  content: '';
+  position: absolute;
+  right: -6.3px;
+  bottom: 0;
+  width: 14.3px;
+  height: 15px;
+  background: inherit;
+  clip-path: path('M8 0C8.2 6 10.5 10 14 13.8Q14.6 15 13.3 15C8 15 4 13.5 .6 11.1L.6 0Z');
+}
+
+[data-skin='ios'] .theirs.last .bubble:not(.frameless)::after {
+  right: auto;
+  left: -6.3px;
+  scale: -1 1;
 }
 
 .active .bubble {
@@ -495,7 +573,7 @@ mark {
 .meta {
   position: absolute;
   right: var(--pad-x);
-  bottom: 5px;
+  bottom: 4px;
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -509,7 +587,7 @@ mark {
 .meta-space {
   display: inline-block;
   height: 15px;
-  margin-left: 9px;
+  margin-left: 12px;
   vertical-align: bottom;
   visibility: hidden;
 }
@@ -640,7 +718,7 @@ mark {
   height: 42px;
 }
 
-.voice-avatar .icon {
+.voice-avatar > .icon {
   position: absolute;
   right: -5px;
   bottom: -2px;
@@ -797,8 +875,27 @@ mark {
 [data-skin='ios'] .composer {
   position: absolute;
   inset: auto 0 0;
-  padding: 8px 12px calc(14px + env(safe-area-inset-bottom));
+  padding: 0 16px var(--bottom-gap);
   pointer-events: none;
+}
+
+[data-skin='ios'] .composer-field {
+  gap: 18px;
+  height: 53px;
+  padding: 0 8px 0 13px;
+}
+
+[data-skin='ios'] .composer-field > span:not(.composer-round) {
+  margin-left: -7px;
+  color: #3c3f40;
+}
+
+[data-skin='ios'] .composer-round {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  background: var(--green);
+  color: #fff;
 }
 
 [data-skin='android'] .composer {
@@ -824,7 +921,7 @@ mark {
 .to-bottom {
   position: absolute;
   right: 12px;
-  bottom: calc(78px + env(safe-area-inset-bottom));
+  bottom: calc(80px + env(safe-area-inset-bottom));
   z-index: 1;
   display: grid;
   place-items: center;
@@ -853,7 +950,9 @@ mark {
 }
 
 [data-skin='ios'] .menu {
-  --glass: rgb(255 255 255 / 0.88);
+  right: auto;
+  left: 16px;
+  --glass: rgb(255 255 255 / 0.9);
 }
 
 [data-skin='android'] .menu {

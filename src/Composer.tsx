@@ -6,12 +6,13 @@ export default function Composer({ skin }: { skin: Skin }) {
   return (
     <div className="composer" aria-hidden="true">
       {skin === 'ios' ? (
-        <>
-          <span className="composer-round glass"><Icon name="plus" /></span>
-          <span className="composer-field glass"><span /><Icon name="sticker" size={22} /></span>
-          <span className="composer-round glass"><Icon name="camera" /></span>
-          <span className="composer-round glass"><Icon name="mic" /></span>
-        </>
+        <span className="composer-field glass">
+          <Icon name="plus" size={26} />
+          <span>Message</span>
+          <Icon name="sticker" size={25} />
+          <Icon name="camera" size={27} />
+          <span className="composer-round"><Icon name="micFilled" size={22} /></span>
+        </span>
       ) : (
         <>
           <span className="composer-field">

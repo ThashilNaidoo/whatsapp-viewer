@@ -37,7 +37,7 @@ function TextWithMeta({ message, mine, children }: { message: SentMessage; mine:
   )
 }
 
-function Body({ message, mine, sender, query, onOpenMedia }: Omit<RowProps, 'message' | 'first' | 'active'> & { message: SentMessage }) {
+function Body({ message, mine, sender, query, onOpenMedia }: Omit<RowProps, 'message' | 'first' | 'last' | 'active'> & { message: SentMessage }) {
   const meta = <Meta message={message} mine={mine} />
 
   switch (message.kind) {
@@ -132,6 +132,8 @@ type RowProps = {
   mine: boolean
   /** First of a run of messages from the same person. */
   first: boolean
+  /** Last of that run; carries the bubble tail on iPhone. */
+  last: boolean
   sender: Person
   query: string
   /** The search result currently jumped to. */
@@ -139,7 +141,7 @@ type RowProps = {
   onOpenMedia: (media: Media) => void
 }
 
-function MessageRow({ message, first, active, ...rest }: RowProps) {
+function MessageRow({ message, first, last, active, ...rest }: RowProps) {
   if (message.kind === 'system') {
     return (
       <p className="system" id={`m-${message.id}`}>
@@ -155,6 +157,7 @@ function MessageRow({ message, first, active, ...rest }: RowProps) {
     'row',
     mine ? 'mine' : 'theirs',
     first && 'first',
+    last && 'last',
     active && 'active',
   ].filter(Boolean).join(' ')
 

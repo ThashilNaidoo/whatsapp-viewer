@@ -9,6 +9,7 @@ type Props = {
   skin: Skin
   onViewer: (viewer: PersonId) => void
   onSkin: (skin: Skin) => void
+  onSearch: () => void
   onClose: () => void
 }
 
@@ -21,7 +22,7 @@ function Choice({ label, checked, onChoose }: { label: string; checked: boolean;
   )
 }
 
-export default function ViewMenu({ people, viewer, skin, onViewer, onSkin, onClose }: Props) {
+export default function ViewMenu({ people, viewer, skin, onViewer, onSkin, onSearch, onClose }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
@@ -32,6 +33,14 @@ export default function ViewMenu({ people, viewer, skin, onViewer, onSkin, onClo
     <>
       <div className="menu-backdrop" onClick={onClose} />
       <div className="menu glass">
+        {/* The iPhone header has no search button of its own. */}
+        {skin === 'ios' && (
+          <div role="group">
+            <button type="button" onClick={onSearch}>
+              Search <Icon name="search" size={20} />
+            </button>
+          </div>
+        )}
         <div role="group" aria-labelledby="menu-viewer">
           <p id="menu-viewer">Read as</p>
           <Choice label={people.a.name} checked={viewer === 'a'} onChoose={() => onViewer('a')} />
