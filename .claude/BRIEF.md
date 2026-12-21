@@ -11,17 +11,17 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - Vite + React + TypeScript, plain CSS (no Tailwind), oxlint.
 - Hosting: Vercel (free Hobby plan), alongside my other apps.
 - Login: Google sign-in, limited to the addresses in `ALLOWED_EMAILS`. Our own small Vercel functions in `api/`, no auth library. The session is a signed, HttpOnly cookie lasting 30 days; the address list is rechecked on every request.
-- Chat text and media: a private Cloudflare R2 bucket (10 GB free) holding `chat.json` and `media/<file>`. `/api/chat` streams the text; `/api/media?file=<file>` redirects to a signed link that lasts an hour. Both need a session.
+- Data: a private Cloudflare R2 bucket (10 GB free) holding the unzipped export exactly as WhatsApp made it, `_chat.txt` and media side by side. It stays there permanently. No database, no processing step.
+  - On startup the app fetches `_chat.txt` through `/api/chat`, reads it in the browser and keeps every message in memory. `/api/media?file=<file>` redirects to a signed link that lasts an hour. Both need a session.
   - Why not Vercel for media: Hobby allows 1 GB of Blob storage (going over blocks access for 30 days) and 100 MB of static uploads per deploy (checked 2026-12-20).
 
 ## Conventions
-- Content lives in typed data files under `src/content/`, kept separate from presentation: `chat.ts` (the shapes) and `mockChat.ts` (stand-in data, media in `public/mock/`). The real import must produce the same `Chat` shape.
+- `src/content/chat.ts` holds the message shapes, `src/parseChat.ts` turns `_chat.txt` into them, and `src/source.ts` is the only place that fetches. `npm run dev` runs the same code on a made-up export in `public/mock/`, with no login.
 - Model only what a WhatsApp export contains. Exports drop reactions, quoted replies and read receipts, so they are not shown; sent messages always get blue ticks.
-- The page itself is public and holds nothing private: all chat content comes from `/api/`. `npm run dev` shows the mock chat with no login; the mock chat text is left out of production builds.
-- Export format (iPhone): `[2017/06/21, 06:17:16] Name: text`. A caption comes before its `<attached: file>` tag on the same message. WhatsApp puts an invisible left-to-right mark (U+200E) before text it wrote itself. Parsing is in `scripts/parseExport.ts`.
-- Person `a` is whoever sent the first message.
-- In `chat.json`, media `src` values are `/api/media?file=<file>`.
+- The page itself is public and holds nothing private: all chat content comes from `/api/`.
 - Every setting is an environment variable listed in `.env.example`. A missing one must block everyone, never let anyone in.
+- All messages are loaded, but only those near the screen are drawn (`src/useVisibleRange.ts`); 200,000 at once would freeze a phone. Anything that changes message heights must go through `holdPlace`, since Safari does not keep the scroll position itself.
+- Photo sizes and media lengths are not in the export, so they are read as each file loads.
 - Messages store who sent them (`a` or `b`), never "me" or "them". The perspective is a view setting.
 - `sentAt` is wall-clock time with no time zone, as exported. Read the time from the string; never convert it to the browser's time zone.
 - Styling: CSS custom properties in `src/index.css`. Both skins share one markup; `data-skin="ios|android"` on `.phone` sets the tokens and the few structural differences. Light mode only.
@@ -37,23 +37,22 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - `npm run dev`: dev server
 - `npm run build`: type check (`tsc -b`) + production build
 - `npm run lint`: oxlint
-- `node scripts/import-chat.ts <export> <output>`: turn an iPhone export into `chat.json` and `media/` (only I run this on the real chat; needs ffmpeg)
 
 ## My rules
 - Don't write or suggest tests until I start a test pass.
-- AI must never access the real chat: not the export, `chat.json`, the media, the R2 bucket, or the signed-in site. The export stays outside this project. Use mock data only.
+- AI must never access the real chat: not the export, `_chat.txt`, the media, the R2 bucket, or the signed-in site. The export stays outside this project. Use mock data only.
 - Tools that touch the real chat are scripts I run myself. Their output and errors must be safe to paste to an AI: counts, sizes and line numbers, never message text, names or file names.
 - Never commit the real chat or its media.
 
 ## Status
 - Chat UI built on mock data, awaiting my review.
 - Google login and the protected chat/media endpoints built and checked locally against stand-ins for Google and R2. Not yet run on Vercel with real accounts; setup steps are in `README.md`.
-- Import script built and checked on a made-up export. Not yet run on the real one.
-- Next: render only the messages on screen. The real chat will not open smoothly until then.
+- Loading, reading and scrolling the raw export built; checked on a made-up 200,000-message chat, not yet on the real one.
+- To check on an iPhone: voice notes are Opus, which older Safari versions may not play.
 - Not started: first deploy.
 
 ## Open questions
-- Size of the export (messages, total media, largest file). The import script reports this. Over 10 GB means compressing media or paying a little for R2.
+- Total media size. Over 10 GB means compressing some of it or paying a little for R2.
 
 ## Decisions log
 - 2026-12-20: Vite + React + TS with plain CSS and oxlint, the same setup as my portfolio.
@@ -63,3 +62,4 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - 2026-12-20: Host on Vercel rather than Cloudflare, to keep all my apps in one place.
 - 2026-12-20: Google sign-in with an email allowlist, rather than Vercel's own protection, so my friend doesn't need a Vercel account.
 - 2026-12-20: Media and chat text live in Cloudflare R2.
+- 2026-12-20: No database and no import step. The raw export is the data: the app requests the text file on startup and loads all messages. (Replaces a short-lived import script.)

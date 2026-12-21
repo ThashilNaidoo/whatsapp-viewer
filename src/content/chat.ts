@@ -10,30 +10,28 @@ export type Person = {
 }
 
 type Base = {
+  /** Position in the chat, from 0. */
   id: number
   /** Wall-clock time as exported, e.g. "2024-03-02T09:14:00". Exports carry no time zone. */
   sentAt: string
 }
 
-type Sent = Base & { from: PersonId; edited?: boolean }
+type Sent = Base & { from: PersonId; edited: boolean }
 
-type File = { src: string }
-type Visual = File & { width: number; height: number; caption?: string }
+/** `file` is the attachment's name in the export. */
+type Attached = { file: string; caption: string }
 
 export type SystemMessage = Base & { kind: 'system'; text: string }
 
 export type SentMessage = Sent &
   (
     | { kind: 'text'; text: string }
-    | ({ kind: 'image' } & Visual)
-    | ({ kind: 'video'; poster: string; seconds: number } & Visual)
-    | ({ kind: 'sticker' } & File)
-    | ({ kind: 'voice'; seconds: number } & File)
-    | ({ kind: 'document'; fileName: string; detail: string; caption?: string } & File)
+    | ({ kind: 'image' | 'video' | 'sticker' | 'voice' } & Attached)
+    | ({ kind: 'document'; fileName: string; detail: string } & Attached)
     // `duration` is as exported ("12 min") and missing when the call was not answered.
     | { kind: 'call'; media: 'voice' | 'video'; duration?: string }
     // Media WhatsApp left out of the export, e.g. `what: 'image'`.
-    | { kind: 'missing'; what: string; caption?: string }
+    | { kind: 'missing'; what: string; caption: string }
     | { kind: 'deleted' }
   )
 

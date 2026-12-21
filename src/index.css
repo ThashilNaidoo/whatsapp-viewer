@@ -384,6 +384,8 @@ button:disabled {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* holdPlace does this in every browser; two corrections would fight. */
+  overflow-anchor: none;
   padding: var(--chat-top) var(--gutter) var(--chat-bottom);
   scrollbar-width: thin;
   scrollbar-color: rgb(0 0 0 / 0.2) transparent;
@@ -613,13 +615,28 @@ mark {
   border-radius: var(--radius);
 }
 
-.media img {
+.media img,
+.media video {
   display: block;
   width: 290px;
   max-width: 100%;
   height: auto;
   max-height: 380px;
   object-fit: cover;
+  background: rgb(0 0 0 / 0.08);
+}
+
+.media-failed {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: 290px;
+  max-width: 100%;
+  height: 160px;
+  background: rgb(0 0 0 / 0.08);
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .bubble:not(.frameless) > .media {

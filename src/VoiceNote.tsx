@@ -13,12 +13,13 @@ const barHeights = (seed: number) =>
     return 20 + Math.abs(wave) * 80
   })
 
-type Props = { id: number; src: string; seconds: number; sender: Person }
+type Props = { id: number; src: string; sender: Person }
 
-export default function VoiceNote({ id, src, seconds, sender }: Props) {
+export default function VoiceNote({ id, src, sender }: Props) {
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
+  const [seconds, setSeconds] = useState(0)
 
   return (
     <div className="voice">
@@ -62,7 +63,8 @@ export default function VoiceNote({ id, src, seconds, sender }: Props) {
       <audio
         ref={audio}
         src={src}
-        preload="none"
+        preload="metadata"
+        onLoadedMetadata={(event) => setSeconds(event.currentTarget.duration)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}

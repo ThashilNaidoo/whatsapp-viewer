@@ -1,0 +1,40 @@
+[2024/03/02, 09:14:00] Sam: ‎Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+[2024/03/02, 09:14:00] Alex: Hey! Is this Sam from the hiking group?
+[2024/03/02, 09:21:00] Sam: It is! Hi Alex 👋
+[2024/03/02, 09:21:00] Sam: You left your water bottle in my car
+[2024/03/02, 09:23:00] Alex: I have been looking for that everywhere
+[2024/03/02, 09:23:00] Alex: 😂😂
+[2024/03/02, 09:25:00] Sam: It has been enjoying the front seat ‎<attached: 00000007-PHOTO-2024-03-02-09-25-00.jpg>
+[2024/03/02, 09:26:00] Alex: It looks happier with you honestly
+[2024/03/02, 09:31:00] Sam: Are you coming next weekend? We are thinking of doing the *ridge trail*, about 14 km. It is a bit of a climb at the start, but the view from the top is worth every step.
+[2024/03/02, 09:33:00] Alex: Yes! Count me in
+[2024/03/08, 18:02:00] Sam: Packing list for tomorrow:
+- Water (your *own* bottle this time)
+- Rain jacket
+- Snacks
+- _Good_ snacks
+[2024/03/08, 18:03:00] Sam: ‎Ridge trail notes.txt • ‎1 page ‎<attached: 00000012-Ridge trail notes.txt>
+[2024/03/08, 18:10:00] Alex: ‎<attached: 00000013-AUDIO-2024-03-08-18-10-00.opus>
+[2024/03/08, 18:12:00] Sam: I listened to that twice and I still think trail mix counts as a good snack
+[2024/03/08, 20:40:00] Alex: ‎Voice call, ‎No answer
+[2024/03/08, 20:46:00] Sam: ‎Voice call, ‎12 min
+[2024/03/08, 21:02:00] Sam: Trail map is here: https://example.com/ridge-trail
+[2024/03/08, 21:04:00] Alex: Perfect, see you at 7 ‎<This message was edited>
+[2024/03/09, 06:52:00] Alex: Outside!
+[2024/03/09, 06:53:00] Sam: 2 min
+[2024/03/09, 11:37:00] Alex: ‎<attached: 00000022-PHOTO-2024-03-09-11-37-00.jpg>
+[2024/03/09, 11:37:00] Alex: The view really was worth every step ‎<attached: 00000023-PHOTO-2024-03-09-11-37-10.jpg>
+[2024/03/09, 17:20:00] Sam: ‎<attached: 00000024-VIDEO-2024-03-09-17-20-00.mp4>
+[2024/03/09, 17:24:00] Alex: ‎<attached: 00000025-STICKER-2024-03-09-17-24-00.webp>
+[2024/03/09, 17:25:00] Sam: My legs have officially resigned
+[2024/03/09, 17:26:00] Alex: Same. I am typing this from the floor
+[2025/01/14, 12:01:00] Sam: ‎This message was deleted.
+[2025/01/14, 12:02:00] Sam: Wrong chat, ignore that 🙈
+[2025/01/14, 12:03:00] Sam: ‎image omitted
+[2025/01/14, 12:05:00] Alex: Now I need to know
+[2025/01/14, 12:06:00] Sam: ~Never~ Maybe one day
+[2025/01/14, 19:30:00] Sam: ‎Video call, ‎48 min
+[2025/01/14, 20:21:00] Alex: Good catching up! We should do the ridge trail again when it warms up
+[2025/01/14, 20:22:00] Sam: Only if you bring your own water bottle
+[2025/01/14, 20:22:00] Alex: Deal
+[2025/01/14, 20:23:00] Sam: 🎉

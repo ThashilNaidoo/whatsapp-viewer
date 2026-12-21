@@ -11,7 +11,7 @@ export function GET(request: Request) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: r2Link(`media/${file}`, LINK_SECONDS),
+      Location: r2Link(file, LINK_SECONDS),
       // Reuse the link while it is comfortably valid, so scrolling back does not reload media.
       'Cache-Control': `private, max-age=${LINK_SECONDS / 2}`,
     },

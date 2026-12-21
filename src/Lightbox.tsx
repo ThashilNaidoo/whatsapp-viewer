@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Icon from './Icon'
 import type { Media } from './MessageRow'
+import { fileUrl } from './source'
 
 export default function Lightbox({ media, onClose }: { media: Media; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -12,9 +13,9 @@ export default function Lightbox({ media, onClose }: { media: Media; onClose: ()
         <Icon name="close" />
       </button>
       {media.kind === 'image' ? (
-        <img src={media.src} alt={media.caption ?? 'Photo'} />
+        <img src={fileUrl(media.file)} alt={media.caption || 'Photo'} />
       ) : (
-        <video src={media.src} poster={media.poster} controls autoPlay playsInline />
+        <video src={fileUrl(media.file)} controls autoPlay playsInline />
       )}
       {media.caption && <p>{media.caption}</p>}
     </dialog>

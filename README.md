@@ -14,22 +14,18 @@ You need three things. Fill in the settings listed in [.env.example](.env.exampl
 
 Redeploy after changing any setting. To remove someone's access, take them out of `ALLOWED_EMAILS` and redeploy. To sign everyone out, change `SESSION_SECRET`.
 
-## Importing the chat
+## Adding the chat
 
-Do this yourself, in a normal terminal. The export and its output must stay outside this project.
+The bucket holds the unzipped iPhone export exactly as WhatsApp made it: `_chat.txt` and every media file, side by side, with no folders. The site reads it live, so replacing the files updates the site without a redeploy.
 
-1. Install ffmpeg once: `sudo apt install ffmpeg`. Unzip the iPhone export.
-2. Prepare the files:
+Do this yourself, in a normal terminal, and keep the export outside this project.
 
-   ```
-   node scripts/import-chat.ts "<export folder>" "<output folder>"
-   ```
-
-   The report it prints is safe to share: counts, sizes and dates only. Running it again carries on where it left off.
-3. Upload the output with [rclone](https://rclone.org/s3/#cloudflare-r2). In Cloudflare, make a second API token with *Object Read & Write* for this bucket. Run `rclone config`, choose *S3* then *Cloudflare R2*, and name it `r2`. Then:
+1. Unzip the export. Check its size with `du -sh "<export folder>"`; the free plan covers 10 GB.
+2. In Cloudflare, make a second API token with *Object Read & Write* for this bucket.
+3. Set up [rclone](https://rclone.org/s3/#cloudflare-r2): run `rclone config`, choose *S3* then *Cloudflare R2*, and name it `r2`. Then upload:
 
    ```
-   rclone copy "<output folder>" r2:<bucket> --progress --s3-no-check-bucket
+   rclone copy "<export folder>" r2:<bucket> --progress --s3-no-check-bucket
    ```
 
-   rclone's output shows file names, so don't share it. Delete the read and write token when you're done; the site only uses the read-only one.
+   This prints file names, so don't share its output. Delete the read and write token when you're done; the site only uses the read-only one.

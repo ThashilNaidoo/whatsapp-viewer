@@ -1,11 +1,12 @@
 import { memo } from 'react'
 import type { Message, Person, SentMessage } from './content/chat'
 import Icon from './Icon'
+import Picture from './Picture'
 import RichText, { Highlight } from './RichText'
-import { formatSeconds } from './text'
+import { fileUrl } from './source'
 import VoiceNote from './VoiceNote'
 
-export type Media = Extract<SentMessage, { kind: 'image' | 'video' }>
+export type Media = Extract<SentMessage, { file: string }>
 
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}[\p{Emoji_Modifier}\u{FE0F}\u{200D}]*){1,3}$/u
 
@@ -57,19 +58,7 @@ function Body({ message, mine, sender, query, onOpenMedia }: Omit<RowProps, 'mes
             aria-label={message.kind === 'image' ? 'Open photo' : 'Play video'}
             onClick={() => onOpenMedia(message)}
           >
-            <img
-              src={message.kind === 'image' ? message.src : message.poster}
-              width={message.width}
-              height={message.height}
-              alt=""
-              loading="lazy"
-            />
-            {message.kind === 'video' && (
-              <>
-                <span className="media-play"><Icon name="play" size={28} /></span>
-                <span className="media-length"><Icon name="video" size={16} /> {formatSeconds(message.seconds)}</span>
-              </>
-            )}
+            <Picture kind={message.kind} file={message.file} />
             {!message.caption && meta}
           </button>
           {message.caption && (
@@ -80,13 +69,13 @@ function Body({ message, mine, sender, query, onOpenMedia }: Omit<RowProps, 'mes
         </>
       )
     case 'sticker':
-      return <><img className="sticker" src={message.src} width={160} height={160} alt="Sticker" loading="lazy" />{meta}</>
+      return <><img className="sticker" src={fileUrl(message.file)} width={160} height={160} alt="Sticker" />{meta}</>
     case 'voice':
-      return <><VoiceNote id={message.id} src={message.src} seconds={message.seconds} sender={sender} />{meta}</>
+      return <><VoiceNote id={message.id} src={fileUrl(message.file)} sender={sender} />{meta}</>
     case 'document':
       return (
         <>
-          <a className="document" href={message.src} target="_blank" rel="noreferrer">
+          <a className="document" href={fileUrl(message.file)} target="_blank" rel="noreferrer">
             <Icon name="file" size={30} />
             <span>
               <span className="document-name"><Highlight text={message.fileName} query={query} /></span>
