@@ -36,4 +36,4 @@ Do this yourself, in a normal terminal, and keep the export outside this project
 
 ### Profile photos
 
-Exports leave these out. Upload a square photo per person to the same bucket, named `_dp-<name>.jpg`: the name shown in the chat, in lower case, with only its letters and numbers. "Sam 🌻" becomes `_dp-sam.jpg`. Without one, the person gets a plain icon.
+Exports leave these out. Upload a photo per person to the same bucket, named `_dp-<name>.jpg`: the name shown in the chat, in lower case, with only its letters and numbers. "Sam 🌻" becomes `_dp-sam.jpg`. It is cropped to its centre. Without one, the person gets a plain icon.

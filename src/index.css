@@ -366,6 +366,8 @@ button:disabled {
 
 .avatar {
   display: grid;
+  /* Fixed to the circle, so that a tall photo is cropped instead of stretching it. */
+  grid-template: 100% / 100%;
   place-items: center;
   flex: none;
   border-radius: 99px;
