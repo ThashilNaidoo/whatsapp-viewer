@@ -33,3 +33,7 @@ Do this yourself, in a normal terminal, and keep the export outside this project
    ```
 
    This prints file names, so don't share its output. Delete the read and write token when you're done; the site only uses the read-only one.
+
+### Profile photos
+
+Exports leave these out. Upload a square photo per person to the same bucket, named `_dp-<name>.jpg`: the name shown in the chat, in lower case, with only its letters and numbers. "Sam 🌻" becomes `_dp-sam.jpg`. Without one, the person gets a plain icon.

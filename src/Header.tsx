@@ -24,7 +24,7 @@ export default function Header({ skin, person, menuOpen, onSearch, onMenu }: Pro
           aria-expanded={menuOpen}
           onClick={onMenu}
         >
-          <Avatar person={person} />
+          <Avatar key={person.id} person={person} />
           <span>
             <h1>{person.name}</h1>
             <span className="header-hint">tap for contact info</span>
@@ -42,7 +42,7 @@ export default function Header({ skin, person, menuOpen, onSearch, onMenu }: Pro
     <header className="header">
       <span className="header-back"><Icon name="backAndroid" /></span>
       <div className="header-person">
-        <Avatar person={person} />
+        <Avatar key={person.id} person={person} />
         <h1>{person.name}</h1>
       </div>
       <div className="header-actions">

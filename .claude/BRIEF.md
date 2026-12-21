@@ -21,6 +21,7 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - The page itself is public and holds nothing private: all chat content comes from `/api/`.
 - Every setting is an environment variable listed in `.env.example`. A missing one must block everyone, never let anyone in.
 - All messages are loaded, but only those near the screen are drawn (`src/useVisibleRange.ts`); 200,000 at once would freeze a phone. Anything that changes message heights must go through `holdPlace`, since Safari does not keep the scroll position itself.
+- Profile photos are private too: they live in the bucket as `_dp-<name>.jpg`, never in the project, whose files are public. Naming rule in `README.md`.
 - Photo sizes and media lengths are not in the export, so they are read as each file loads.
 - Messages store who sent them (`a` or `b`), never "me" or "them". The perspective is a view setting.
 - `sentAt` is wall-clock time with no time zone, as exported. Read the time from the string; never convert it to the browser's time zone.
