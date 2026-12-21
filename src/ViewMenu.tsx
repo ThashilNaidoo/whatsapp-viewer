@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import type { Person, PersonId } from './content/chat'
 import Icon from './Icon'
-import type { Skin } from './App'
+import type { Skin } from './ChatView'
 
 type Props = {
   people: Record<PersonId, Person>
@@ -42,6 +42,12 @@ export default function ViewMenu({ people, viewer, skin, onViewer, onSkin, onClo
           <Choice label="iPhone" checked={skin === 'ios'} onChoose={() => onSkin('ios')} />
           <Choice label="Android" checked={skin === 'android'} onChoose={() => onSkin('android')} />
         </div>
+        {/* The dev server shows mock data without a login. */}
+        {import.meta.env.PROD && (
+          <form role="group" method="post" action="/api/auth/logout">
+            <button type="submit">Sign out</button>
+          </form>
+        )}
       </div>
     </>
   )

@@ -941,3 +941,57 @@ mark {
   text-align: center;
   pointer-events: none;
 }
+
+/* Login */
+
+.login {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 24px;
+  background: var(--wallpaper);
+  color: #0a0a0a;
+  font: 16px/24px 'Inter', system-ui, sans-serif;
+  text-align: center;
+}
+
+.login h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+.login p {
+  max-width: 34ch;
+  margin: 0;
+  color: #4d5557;
+}
+
+.login [role='alert'] {
+  color: #b3173a;
+}
+
+.login a,
+.login button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  margin-top: 8px;
+  padding: 0 22px;
+  border: 1px solid #747775;
+  border-radius: 99px;
+  background: #fff;
+  color: #1f1f1f;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.login a:hover,
+.login button:hover {
+  background: #f3f6f4;
+}

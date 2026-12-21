@@ -1,7 +1,7 @@
 import type { Person } from './content/chat'
 import Avatar from './Avatar'
 import Icon from './Icon'
-import type { Skin } from './App'
+import type { Skin } from './ChatView'
 
 type Props = {
   skin: Skin

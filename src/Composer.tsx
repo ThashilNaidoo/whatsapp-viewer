@@ -1,5 +1,5 @@
 import Icon from './Icon'
-import type { Skin } from './App'
+import type { Skin } from './ChatView'
 
 /** The message box, for looks only: this is a read-only archive. */
 export default function Composer({ skin }: { skin: Skin }) {

@@ -25,3 +25,8 @@ dist-ssr
 
 # The real WhatsApp export: private, must never be committed
 /chat-export/
+
+# Secrets
+.env*
+!.env.example
+.vercel
