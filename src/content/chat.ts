@@ -39,6 +39,8 @@ export type Message = SystemMessage | SentMessage
 
 export type Chat = {
   people: Record<PersonId, Person>
+  /** Who exported the chat. */
+  exporter: PersonId
   /** Oldest first. */
   messages: Message[]
 }

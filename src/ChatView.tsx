@@ -43,13 +43,16 @@ const sameSender = (message: Message, other: Message | undefined) =>
   message.from === other.from &&
   dayOf(message) === dayOf(other)
 
-export default function ChatView({ chat: { people, messages } }: { chat: Chat }) {
+export default function ChatView({ chat: { people, exporter, messages } }: { chat: Chat }) {
   const [skin, setSkin] = useState<Skin>(() =>
     localStorage.getItem('skin') === 'android' ? 'android' : 'ios',
   )
-  const [viewer, setViewer] = useState<PersonId>(() =>
-    localStorage.getItem('viewer') === 'b' ? 'b' : 'a',
-  )
+  // The site is for the friend, so it opens from their side until someone chooses otherwise.
+  const [viewer, setViewer] = useState<PersonId>(() => {
+    const chosen = localStorage.getItem('readAs')
+    if (chosen === 'a' || chosen === 'b') return chosen
+    return exporter === 'a' ? 'b' : 'a'
+  })
   const [menuOpen, setMenuOpen] = useState(false)
   const [searching, setSearching] = useState(false)
   const [query, setQuery] = useState('')
@@ -117,7 +120,6 @@ export default function ChatView({ chat: { people, messages } }: { chat: Chat })
   }
 
   useEffect(() => localStorage.setItem('skin', skin), [skin])
-  useEffect(() => localStorage.setItem('viewer', viewer), [viewer])
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
 
@@ -204,7 +206,10 @@ export default function ChatView({ chat: { people, messages } }: { chat: Chat })
             people={people}
             viewer={viewer}
             skin={skin}
-            onViewer={(next) => restyle(() => setViewer(next))}
+            onViewer={(next) => {
+              localStorage.setItem('readAs', next)
+              restyle(() => setViewer(next))
+            }}
             onSkin={(next) => restyle(() => setSkin(next))}
             onSearch={() => {
               setMenuOpen(false)

@@ -74,6 +74,11 @@ export function parseChat(file: string): Chat {
   // Whoever appears first is person a.
   if (raws.find(({ sender }) => sender && names.includes(sender))?.sender === names[1]) names.reverse()
 
+  // WhatsApp says "You" only to the person exporting. Failing that, exports usually open with
+  // a notice under the other person's name, which makes them person a.
+  const own = raws.find(({ text }) => /^\u200e?You deleted this message/.test(text))
+  const exporter: PersonId = own?.sender === names[0] ? 'a' : 'b'
+
   const messages = raws.map(({ sentAt, sender, text: raw }, id): Message => {
     if (!sender || !names.includes(sender)) {
       // A notice without a sender, whose text may hold a colon.
@@ -92,6 +97,7 @@ export function parseChat(file: string): Chat {
       a: { id: 'a', name: names[0], avatarColor: '#0b7d6c' },
       b: { id: 'b', name: names[1], avatarColor: '#6047de' },
     },
+    exporter,
     messages,
   }
 }
