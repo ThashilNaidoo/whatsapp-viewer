@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:real": "node --env-file=\"$HOME/.config/whatsapp-viewer.env\" node_modules/vite/bin/vite.js --mode real --port 5174 --strictPort",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

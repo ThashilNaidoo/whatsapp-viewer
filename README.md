@@ -14,6 +14,10 @@ You need three things. Fill in the settings listed in [.env.example](.env.exampl
 
 Redeploy after changing any setting. To remove someone's access, take them out of `ALLOWED_EMAILS` and redeploy. To sign everyone out, change `SESSION_SECRET`.
 
+## Trying the real chat on your computer
+
+Put the four `R2_` settings from [.env.example](.env.example) in `~/.config/whatsapp-viewer.env`, outside this project. Use the read-only token. Then run `npm run dev:real` and open http://localhost:5174. There is no login, and only this computer can reach it.
+
 ## Adding the chat
 
 The bucket holds the unzipped iPhone export exactly as WhatsApp made it: `_chat.txt` and every media file, side by side, with no folders. The site reads it live, so replacing the files updates the site without a redeploy.

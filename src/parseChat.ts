@@ -70,7 +70,7 @@ export function parseChat(file: string): Chat {
   const counts = new Map<string, number>()
   for (const { sender } of raws) if (sender) counts.set(sender, (counts.get(sender) ?? 0) + 1)
   const names = [...counts].sort((x, y) => y[1] - x[1]).map(([name]) => name).slice(0, 2)
-  if (names.length < 2) throw new Error('This is not a chat between two people')
+  if (names.length < 2) throw new Error(`Read ${raws.length} messages from ${names.length} people; expected 2 people.`)
   // Whoever appears first is person a.
   if (raws.find(({ sender }) => sender && names.includes(sender))?.sender === names[1]) names.reverse()
 

@@ -34,13 +34,14 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - Motion: restrained; all motion respects `prefers-reduced-motion`.
 
 ## Commands
-- `npm run dev`: dev server
+- `npm run dev`: dev server with the mock chat
+- `npm run dev:real`: the real chat from R2 on http://localhost:5174, no login. Only I run or open this. Its keys are in `~/.config/whatsapp-viewer.env`
 - `npm run build`: type check (`tsc -b`) + production build
 - `npm run lint`: oxlint
 
 ## My rules
 - Don't write or suggest tests until I start a test pass.
-- AI must never access the real chat: not the export, `_chat.txt`, the media, the R2 bucket, or the signed-in site. The export stays outside this project. Use mock data only.
+- AI must never access the real chat: not the export, `_chat.txt`, the media, the R2 bucket or its keys (`~/.config/whatsapp-viewer.env`), `npm run dev:real`, or the signed-in site. The export stays outside this project. Use mock data only.
 - Tools that touch the real chat are scripts I run myself. Their output and errors must be safe to paste to an AI: counts, sizes and line numbers, never message text, names or file names.
 - Never commit the real chat or its media.
 
@@ -49,6 +50,7 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - Google login and the protected chat/media endpoints built and checked locally against stand-ins for Google and R2. Not yet run on Vercel with real accounts; setup steps are in `README.md`.
 - Loading, reading and scrolling the raw export built; checked on a made-up 200,000-message chat, not yet on the real one.
 - To check on an iPhone: voice notes are Opus, which older Safari versions may not play.
+- The real export is uploaded to R2 (2026-12-20).
 - Not started: first deploy.
 
 ## Open questions
