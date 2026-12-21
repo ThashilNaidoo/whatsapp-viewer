@@ -24,6 +24,7 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - Profile photos are private too: they live in the bucket as `_dp-<name>.jpg`, never in the project, whose files are public. Naming rule in `README.md`.
 - Photo sizes and media lengths are not in the export, so they are read as each file loads.
 - The chat opens from my friend's side by default: whoever did not export it, worked out from "You deleted this message". A choice in the menu is remembered in that browser.
+- The exporter's name is shown with a ♥️ added, to match my friend's. Real names never go in the code.
 - Messages store who sent them (`a` or `b`), never "me" or "them". The perspective is a view setting.
 - `sentAt` is wall-clock time with no time zone, as exported. Read the time from the string; never convert it to the browser's time zone.
 - Styling: CSS custom properties in `src/index.css`. Both skins share one markup; `data-skin="ios|android"` on `.phone` sets the tokens and the few structural differences. Light mode only.
