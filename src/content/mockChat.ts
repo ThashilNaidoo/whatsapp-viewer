@@ -21,7 +21,7 @@ const drafts: Draft[] = [
   { kind: 'voice', from: 'a', sentAt: '2024-03-08T18:10:00', src: '/mock/voice.wav', seconds: 7 },
   { kind: 'text', from: 'b', sentAt: '2024-03-08T18:12:00', text: 'I listened to that twice and I still think trail mix counts as a good snack' },
   { kind: 'call', from: 'a', sentAt: '2024-03-08T20:40:00', media: 'voice' },
-  { kind: 'call', from: 'b', sentAt: '2024-03-08T20:46:00', media: 'voice', minutes: 12 },
+  { kind: 'call', from: 'b', sentAt: '2024-03-08T20:46:00', media: 'voice', duration: '12 min' },
   { kind: 'text', from: 'b', sentAt: '2024-03-08T21:02:00', text: 'Trail map is here: https://example.com/ridge-trail' },
   { kind: 'text', from: 'a', sentAt: '2024-03-08T21:04:00', text: 'Perfect, see you at 7', edited: true },
 
@@ -36,9 +36,10 @@ const drafts: Draft[] = [
 
   { kind: 'deleted', from: 'b', sentAt: '2025-01-14T12:01:00' },
   { kind: 'text', from: 'b', sentAt: '2025-01-14T12:02:00', text: 'Wrong chat, ignore that 🙈' },
+  { kind: 'missing', from: 'b', sentAt: '2025-01-14T12:03:00', what: 'image' },
   { kind: 'text', from: 'a', sentAt: '2025-01-14T12:05:00', text: 'Now I need to know' },
   { kind: 'text', from: 'b', sentAt: '2025-01-14T12:06:00', text: '~Never~ Maybe one day' },
-  { kind: 'call', from: 'b', sentAt: '2025-01-14T19:30:00', media: 'video', minutes: 48 },
+  { kind: 'call', from: 'b', sentAt: '2025-01-14T19:30:00', media: 'video', duration: '48 min' },
   { kind: 'text', from: 'a', sentAt: '2025-01-14T20:21:00', text: 'Good catching up! We should do the ridge trail again when it warms up' },
   { kind: 'text', from: 'b', sentAt: '2025-01-14T20:22:00', text: 'Only if you bring your own water bottle' },
   { kind: 'text', from: 'a', sentAt: '2025-01-14T20:22:00', text: 'Deal' },

@@ -30,8 +30,10 @@ export type SentMessage = Sent &
     | ({ kind: 'sticker' } & File)
     | ({ kind: 'voice'; seconds: number } & File)
     | ({ kind: 'document'; fileName: string; detail: string; caption?: string } & File)
-    // `minutes` is missing when the call was not answered.
-    | { kind: 'call'; media: 'voice' | 'video'; minutes?: number }
+    // `duration` is as exported ("12 min") and missing when the call was not answered.
+    | { kind: 'call'; media: 'voice' | 'video'; duration?: string }
+    // Media WhatsApp left out of the export, e.g. `what: 'image'`.
+    | { kind: 'missing'; what: string; caption?: string }
     | { kind: 'deleted' }
   )
 

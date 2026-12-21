@@ -18,6 +18,8 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - Content lives in typed data files under `src/content/`, kept separate from presentation: `chat.ts` (the shapes) and `mockChat.ts` (stand-in data, media in `public/mock/`). The real import must produce the same `Chat` shape.
 - Model only what a WhatsApp export contains. Exports drop reactions, quoted replies and read receipts, so they are not shown; sent messages always get blue ticks.
 - The page itself is public and holds nothing private: all chat content comes from `/api/`. `npm run dev` shows the mock chat with no login; the mock chat text is left out of production builds.
+- Export format (iPhone): `[2017/06/21, 06:17:16] Name: text`. A caption comes before its `<attached: file>` tag on the same message. WhatsApp puts an invisible left-to-right mark (U+200E) before text it wrote itself. Parsing is in `scripts/parseExport.ts`.
+- Person `a` is whoever sent the first message.
 - In `chat.json`, media `src` values are `/api/media?file=<file>`.
 - Every setting is an environment variable listed in `.env.example`. A missing one must block everyone, never let anyone in.
 - Messages store who sent them (`a` or `b`), never "me" or "them". The perspective is a view setting.
@@ -35,6 +37,7 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 - `npm run dev`: dev server
 - `npm run build`: type check (`tsc -b`) + production build
 - `npm run lint`: oxlint
+- `node scripts/import-chat.ts <export> <output>`: turn an iPhone export into `chat.json` and `media/` (only I run this on the real chat; needs ffmpeg)
 
 ## My rules
 - Don't write or suggest tests until I start a test pass.
@@ -45,11 +48,12 @@ Private web viewer for one exported WhatsApp chat, so my friend can read our ent
 ## Status
 - Chat UI built on mock data, awaiting my review.
 - Google login and the protected chat/media endpoints built and checked locally against stand-ins for Google and R2. Not yet run on Vercel with real accounts; setup steps are in `README.md`.
-- Not started: the import script, first deploy.
-- Every message is rendered at once. Fine for mock data; check speed with the real chat and render only what is on screen if needed.
+- Import script built and checked on a made-up export. Not yet run on the real one.
+- Next: render only the messages on screen. The real chat will not open smoothly until then.
+- Not started: first deploy.
 
 ## Open questions
-- Size of the export (messages, total media, largest file). The import script should report this. It covers all 10 years, so expect to render only the messages on screen. Over 10 GB means compressing media or paying a little for R2.
+- Size of the export (messages, total media, largest file). The import script reports this. Over 10 GB means compressing media or paying a little for R2.
 
 ## Decisions log
 - 2026-12-20: Vite + React + TS with plain CSS and oxlint, the same setup as my portfolio.

@@ -42,6 +42,7 @@ function searchableText(message: Message) {
       return message.text
     case 'image':
     case 'video':
+    case 'missing':
       return message.caption ?? ''
     case 'document':
       return `${message.fileName}\n${message.caption ?? ''}`

@@ -103,19 +103,28 @@ function Body({ message, mine, sender, query, onOpenMedia }: Omit<RowProps, 'mes
         </>
       )
     case 'call': {
-      const missed = message.minutes === undefined
+      const missed = message.duration === undefined
       const label = message.media === 'voice' ? 'voice call' : 'video call'
       return (
         <div className={missed && !mine ? 'call missed' : 'call'}>
           <span className="call-icon"><Icon name={message.media === 'voice' ? 'phone' : 'video'} size={22} /></span>
           <span>
             <span className="call-label">{missed && !mine ? `Missed ${label}` : label[0].toUpperCase() + label.slice(1)}</span>
-            <span className="call-detail">{missed ? 'No answer' : `${message.minutes} min`}</span>
+            <span className="call-detail">{missed ? 'No answer' : message.duration}</span>
           </span>
           {meta}
         </div>
       )
     }
+    case 'missing':
+      return (
+        <TextWithMeta message={message} mine={mine}>
+          <span className="deleted">
+            <Icon name="blocked" size={16} /> {message.what[0].toUpperCase() + message.what.slice(1)} not in the export
+          </span>
+          {message.caption && <>{'\n'}<RichText text={message.caption} query={query} /></>}
+        </TextWithMeta>
+      )
     case 'deleted':
       return (
         <TextWithMeta message={message} mine={mine}>
@@ -145,7 +154,7 @@ function MessageRow({ message, first, last, active, ...rest }: RowProps) {
   if (message.kind === 'system') {
     return (
       <p className="system" id={`m-${message.id}`}>
-        <Icon name="lock" size={12} /> {message.text}
+        {message.text.includes('end-to-end encrypted') && <Icon name="lock" size={12} />} {message.text}
       </p>
     )
   }
