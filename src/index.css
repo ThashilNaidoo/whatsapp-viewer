@@ -1,0 +1,943 @@
+/* Two skins share one markup: [data-skin] on .phone sets the tokens and the few
+   structural differences. Bubbles follow WhatsApp's 2026 look: round, no tails. */
+[data-skin='ios'] {
+  --font: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --text: #0a0a0a;
+  --muted: #6b6f70;
+  --out: #d9fdd3;
+  --tick: #1f8ff0;
+  --link: #0a66c9;
+  --radius: 18px;
+  --text-size: 16.5px;
+  --leading: 21px;
+  --tracking: -0.012em;
+  --meta-size: 11.5px;
+  --pad-x: 12px;
+  --pad-y: 7px;
+  --gutter: 14px;
+  --glass: rgb(255 255 255 / 0.8);
+  /* The header and message box float over the chat. */
+  --chat-top: calc(64px + env(safe-area-inset-top));
+  --chat-bottom: calc(66px + env(safe-area-inset-bottom));
+  --day-bg: rgb(255 255 255 / 0.97);
+}
+
+[data-skin='android'] {
+  --font: 'Roboto', system-ui, sans-serif;
+  --text: #0a0a0a;
+  --muted: #667073;
+  --out: #d9fdd3;
+  --tick: #1f8ff0;
+  --link: #0a66c9;
+  --radius: 16px;
+  --text-size: 16px;
+  --leading: 21px;
+  --tracking: 0;
+  --meta-size: 11.5px;
+  --pad-x: 11px;
+  --pad-y: 6px;
+  --gutter: 10px;
+  --glass: #fff;
+  --chat-top: 0px;
+  --chat-bottom: 6px;
+  --day-bg: #fff;
+}
+
+:root {
+  color-scheme: light;
+  --green: #1daa61;
+  --wallpaper: #f4efe6;
+  --backdrop: #dfe5e2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--wallpaper);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Frame */
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  font-family: var(--font);
+  font-size: var(--text-size);
+  line-height: var(--leading);
+  letter-spacing: var(--tracking);
+  color: var(--text);
+  background: url('/doodle.svg') 0 0 / 300px var(--wallpaper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  body {
+    background: var(--backdrop);
+  }
+
+  #root {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+  }
+
+  .phone {
+    width: 412px;
+    height: min(892px, 100dvh - 32px);
+    overflow: hidden;
+    border-radius: 44px;
+    box-shadow:
+      0 0 0 9px #16191b,
+      0 24px 60px rgb(20 40 32 / 0.28);
+  }
+
+  .phone[data-skin='ios'] {
+    border-radius: 54px;
+  }
+
+  .status-bar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 46px;
+    padding: 0 28px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  [data-skin='android'] .status-bar {
+    height: 38px;
+    font-size: 14px;
+    font-weight: 500;
+    background: #fff;
+  }
+
+  .status-camera {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 99px;
+    background: #0b0d0e;
+  }
+
+  [data-skin='ios'] .status-camera {
+    width: 112px;
+    height: 32px;
+    top: 10px;
+  }
+}
+
+/* Header and search */
+
+.glass {
+  background: var(--glass);
+}
+
+[data-skin='ios'] .glass {
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow:
+    0 2px 14px rgb(0 0 0 / 0.1),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.9);
+}
+
+.header {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.header .avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+.header-person {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header h1 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  margin-left: auto;
+}
+
+.header-actions button,
+.search-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+}
+
+.search-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 99px;
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.search-field:focus-within {
+  outline: 2px solid var(--green);
+}
+
+.search-count {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-skin='ios'] .header {
+  position: absolute;
+  inset: 0 0 auto;
+  gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+}
+
+/* Messages fade out as they pass under the floating header. */
+[data-skin='ios'] .header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--wallpaper) 20%, transparent);
+  pointer-events: none;
+}
+
+[data-skin='ios'] .header-back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+}
+
+[data-skin='ios'] .header-person {
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px 0 4px;
+  border-radius: 99px;
+}
+
+[data-skin='ios'] .header-actions {
+  border-radius: 99px;
+}
+
+[data-skin='android'] .header {
+  flex: none;
+  min-height: 60px;
+  padding: env(safe-area-inset-top) 4px 0 10px;
+  background: #fff;
+}
+
+[data-skin='android'] .header-person {
+  gap: 11px;
+  padding-left: 6px;
+}
+
+[data-skin='android'] .header h1 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+[data-skin='android'] .search {
+  padding-left: 2px;
+}
+
+[data-skin='android'] .search-field {
+  height: 40px;
+  background: #f0f2f1;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Chat */
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--chat-top) var(--gutter) var(--chat-bottom);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.2) transparent;
+}
+
+.day {
+  position: sticky;
+  top: 6px;
+  z-index: 1;
+  margin: 0;
+  padding: 8px 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+[data-skin='ios'] .day {
+  top: 0;
+}
+
+.day span {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--day-bg);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.07);
+  color: #4d5557;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.system {
+  width: fit-content;
+  max-width: 88%;
+  margin: 4px auto 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #fff0d4;
+  color: #54554d;
+  font-size: 12.5px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.system .icon {
+  display: inline;
+  vertical-align: -1px;
+}
+
+.row {
+  display: flex;
+  margin-top: 2px;
+}
+
+.row.first {
+  margin-top: 9px;
+}
+
+.row.mine {
+  justify-content: flex-end;
+}
+
+.bubble {
+  position: relative;
+  max-width: 80%;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.1);
+}
+
+.mine .bubble {
+  background: var(--out);
+}
+
+.bubble.frameless {
+  background: none;
+  box-shadow: none;
+}
+
+.active .bubble {
+  animation: found 1.4s ease-out;
+}
+
+@keyframes found {
+  0%,
+  40% {
+    box-shadow: 0 0 0 4px rgb(29 170 97 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .bubble {
+    animation: none;
+    box-shadow: 0 0 0 3px rgb(29 170 97 / 0.55);
+  }
+}
+
+.text {
+  position: relative;
+  padding: var(--pad-y) var(--pad-x);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.text a {
+  color: var(--link);
+}
+
+.text code {
+  font: 0.9em ui-monospace, Menlo, monospace;
+}
+
+mark {
+  border-radius: 3px;
+  background: #ffe169;
+  color: inherit;
+}
+
+[data-big-emoji] .text {
+  min-width: 78px;
+  padding-bottom: 22px;
+  font-size: 40px;
+  line-height: 50px;
+}
+
+[data-big-emoji] .meta-space {
+  display: none;
+}
+
+.deleted {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.deleted .icon {
+  display: inline;
+  vertical-align: -3px;
+}
+
+/* Time and ticks sit in the bottom corner; .meta-space reserves their width. */
+.meta {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: var(--meta-size);
+  line-height: 15px;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.meta-space {
+  display: inline-block;
+  height: 15px;
+  margin-left: 9px;
+  vertical-align: bottom;
+  visibility: hidden;
+}
+
+.meta-space .meta {
+  position: static;
+}
+
+.ticks {
+  fill: none;
+  stroke: var(--tick);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Photos, videos, stickers */
+
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.media img {
+  display: block;
+  width: 290px;
+  max-width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+}
+
+.bubble:not(.frameless) > .media {
+  margin: 3px 3px 0;
+  border-radius: calc(var(--radius) - 3px);
+}
+
+/* Captions wrap to the photo instead of widening the bubble. */
+.media ~ .text {
+  width: 0;
+  min-width: 100%;
+}
+
+.media .meta,
+.media-length {
+  color: #fff;
+  text-shadow: 0 0 3px rgb(0 0 0 / 0.5);
+}
+
+.media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 44px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.4));
+}
+
+.bubble:not(.frameless) > .media::after {
+  display: none;
+}
+
+.media .meta,
+.media-length {
+  z-index: 1;
+}
+
+.media .ticks {
+  stroke: #7fd0ff;
+}
+
+.media-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: auto;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+}
+
+.media-length {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--meta-size);
+  line-height: 15px;
+}
+
+.sticker {
+  display: block;
+  margin-bottom: 22px;
+}
+
+[data-kind='sticker'] .meta {
+  right: 0;
+  bottom: 0;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--day-bg);
+}
+
+/* Voice notes */
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 290px;
+  max-width: 100%;
+  padding: 9px 12px 22px 9px;
+}
+
+.voice-avatar {
+  position: relative;
+  margin-bottom: -10px;
+}
+
+.voice-avatar .avatar {
+  width: 42px;
+  height: 42px;
+}
+
+.voice-avatar .icon {
+  position: absolute;
+  right: -5px;
+  bottom: -2px;
+  color: var(--tick);
+}
+
+.voice-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 40px;
+  margin-bottom: -10px;
+  color: #51595b;
+}
+
+.voice-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: -10px;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+}
+
+.waveform i {
+  width: 2.5px;
+  border-radius: 9px;
+  background: rgb(0 0 0 / 0.24);
+}
+
+.waveform .played {
+  background: var(--tick);
+}
+
+.voice-track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.voice-track:has(:focus-visible) {
+  outline: 2px solid var(--green);
+}
+
+.voice-time {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  color: var(--muted);
+  font-size: var(--meta-size);
+  line-height: 15px;
+}
+
+/* Documents and calls */
+
+.document {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 230px;
+  margin: 4px 4px 24px;
+  padding: 10px 12px;
+  border-radius: calc(var(--radius) - 4px);
+  background: rgb(0 0 0 / 0.05);
+  color: inherit;
+  text-decoration: none;
+}
+
+.document:has(~ .text) {
+  margin-bottom: 0;
+}
+
+.document-name,
+.document-detail,
+.call-label,
+.call-detail {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.document-detail,
+.call-detail {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.call {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 220px;
+  padding: 9px 58px 9px 10px;
+}
+
+.call-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.07);
+  color: #465053;
+}
+
+.call-label {
+  font-weight: 500;
+}
+
+.missed .call-icon {
+  color: #d5264a;
+}
+
+/* Message box (decorative) */
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.composer-round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 99px;
+}
+
+.composer-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 99px;
+}
+
+.composer-field span {
+  flex: 1;
+}
+
+[data-skin='ios'] .composer {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8px 12px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+[data-skin='android'] .composer {
+  flex: none;
+  gap: 6px;
+  padding: 4px 8px calc(10px + env(safe-area-inset-bottom));
+}
+
+[data-skin='android'] .composer-field {
+  gap: 12px;
+  height: 48px;
+  background: #fff;
+  color: var(--muted);
+}
+
+[data-skin='android'] .composer-round {
+  width: 48px;
+  height: 48px;
+  background: var(--green);
+  color: #fff;
+}
+
+.to-bottom {
+  position: absolute;
+  right: 12px;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 99px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+/* View options */
+
+.menu-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.menu {
+  position: absolute;
+  top: calc(58px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 4;
+  width: 230px;
+  padding: 8px;
+  border-radius: 26px;
+}
+
+[data-skin='ios'] .menu {
+  --glass: rgb(255 255 255 / 0.88);
+}
+
+[data-skin='android'] .menu {
+  top: calc(52px + env(safe-area-inset-top));
+  right: 8px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.2);
+}
+
+.menu p {
+  margin: 0;
+  padding: 6px 12px 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.menu [role='group'] + [role='group'] {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.menu button:hover {
+  background: rgb(0 0 0 / 0.05);
+}
+
+.menu .icon {
+  color: var(--green);
+}
+
+/* Full-screen photo and video */
+
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+
+.lightbox::backdrop {
+  background: #000;
+}
+
+.lightbox img,
+.lightbox video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  background: rgb(60 60 60 / 0.6);
+}
+
+.lightbox p {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 40px 20px calc(24px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  text-align: center;
+  pointer-events: none;
+}
