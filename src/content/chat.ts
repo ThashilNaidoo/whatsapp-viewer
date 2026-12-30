@@ -6,6 +6,8 @@ export type PersonId = 'a' | 'b'
 export type Person = {
   id: PersonId
   name: string
+  /** The name in the export, which the profile photo is filed under. */
+  exportName: string
   avatarColor: string
 }
 

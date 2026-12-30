@@ -15,7 +15,7 @@ export default function Avatar({ person }: { person: Person }) {
       {missing ? (
         <Icon name="person" />
       ) : (
-        <img src={fileUrl(photoFile(person.name))} alt="" onError={() => setMissing(true)} />
+        <img src={fileUrl(photoFile(person.exportName))} alt="" onError={() => setMissing(true)} />
       )}
     </span>
   )

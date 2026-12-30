@@ -79,8 +79,8 @@ export function parseChat(file: string): Chat {
   const own = raws.find(({ text }) => /^\u200e?You deleted this message/.test(text))
   const exporter: PersonId = own?.sender === names[0] ? 'a' : 'b'
 
-  // The export shows my plain name; my friend's already has a heart.
-  const shownName = (id: PersonId) => names[id === 'a' ? 0 : 1] + (id === exporter ? '♥️' : '')
+  const exportName = (id: PersonId) => names[id === 'a' ? 0 : 1]
+  const shownName = (id: PersonId) => (id === exporter ? 'GOD EMPEROR TASH♥️' : exportName(id))
 
   const messages = raws.map(({ sentAt, sender, text: raw }, id): Message => {
     if (!sender || !names.includes(sender)) {
@@ -97,8 +97,8 @@ export function parseChat(file: string): Chat {
 
   return {
     people: {
-      a: { id: 'a', name: shownName('a'), avatarColor: '#0b7d6c' },
-      b: { id: 'b', name: shownName('b'), avatarColor: '#6047de' },
+      a: { id: 'a', name: shownName('a'), exportName: exportName('a'), avatarColor: '#0b7d6c' },
+      b: { id: 'b', name: shownName('b'), exportName: exportName('b'), avatarColor: '#6047de' },
     },
     exporter,
     messages,
